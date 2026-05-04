@@ -32,6 +32,7 @@ export default function Header() {
       });
     }
   };
+  
 
   return (
     <motion.header
@@ -44,7 +45,7 @@ export default function Header() {
           CineStream
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium text-white/70 md:flex">
+        <nav className="items-center hidden gap-5 text-sm font-medium text-white/70 md:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.label}
@@ -63,7 +64,7 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center gap-2 ml-auto">
           <div
             className={`hidden items-center rounded border border-white/20 bg-black/40 transition-all sm:flex ${
               searchOpen ? 'w-72 px-2' : 'w-10 px-0'
@@ -72,7 +73,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="grid h-10 w-10 shrink-0 place-items-center text-white/80"
+              className="grid w-10 h-10 shrink-0 place-items-center text-white/80"
               aria-label="Open search"
             >
               <Search size={19} />
@@ -84,7 +85,7 @@ export default function Header() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Titles, genres"
-                  className="h-10 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40"
+                  className="flex-1 h-10 min-w-0 text-sm text-white bg-transparent outline-none placeholder:text-white/40"
                 />
                 <button
                   type="button"
@@ -92,7 +93,7 @@ export default function Header() {
                     setQuery('');
                     setSearchOpen(false);
                   }}
-                  className="grid h-8 w-8 place-items-center text-white/60 hover:text-white"
+                  className="grid w-8 h-8 place-items-center text-white/60 hover:text-white"
                   aria-label="Clear search"
                 >
                   <X size={16} />
@@ -103,30 +104,30 @@ export default function Header() {
 
           <button
             onClick={enableNotifications}
-            className="grid h-10 w-10 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"
+            className="grid w-10 h-10 rounded-full place-items-center text-white/75 hover:bg-white/10 hover:text-white"
             aria-label="Enable notifications"
           >
             <Bell size={19} />
           </button>
           <Link
             to="/profile"
-            className="flex h-10 items-center gap-2 rounded-full bg-white/10 pl-1 pr-3 text-sm font-semibold text-white hover:bg-white/15"
+            className="flex items-center h-10 gap-2 pl-1 pr-3 text-sm font-semibold text-white rounded-full bg-white/10 hover:bg-white/15"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-brand">
+            <span className="grid w-8 h-8 rounded-full place-items-center bg-brand">
               <UserRound size={17} />
             </span>
-            <span className="hidden max-w-24 truncate sm:block">{user?.name || 'Profile'}</span>
+            <span className="hidden truncate max-w-24 sm:block">{user?.name || 'Profile'}</span>
           </Link>
           <button
             onClick={onLogout}
-            className="grid h-10 w-10 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white"
+            className="grid w-10 h-10 rounded-full place-items-center text-white/75 hover:bg-white/10 hover:text-white"
             aria-label="Logout"
           >
             <LogOut size={18} />
           </button>
           <Link
             to="/admin"
-            className="grid h-10 w-10 place-items-center rounded-full text-white/75 hover:bg-white/10 hover:text-white md:hidden"
+            className="grid w-10 h-10 rounded-full place-items-center text-white/75 hover:bg-white/10 hover:text-white md:hidden"
             aria-label="Admin settings"
           >
             <Settings size={18} />
@@ -134,8 +135,8 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="border-t border-white/5 px-4 py-2 sm:hidden">
-        <nav className="scrollbar-hide mb-2 flex gap-2 overflow-x-auto text-sm font-semibold text-white/70">
+      <div className="px-4 py-2 border-t border-white/5 sm:hidden">
+        <nav className="flex gap-2 mb-2 overflow-x-auto text-sm font-semibold scrollbar-hide text-white/70">
           {navItems.map((item) => (
             <NavLink
               key={`mobile-${item.label}`}
@@ -150,13 +151,13 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-2 rounded border border-white/15 bg-black/40 px-3">
+        <div className="flex items-center gap-2 px-3 border rounded border-white/15 bg-black/40">
           <Search size={17} className="text-white/55" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search"
-            className="h-10 flex-1 bg-transparent text-sm outline-none placeholder:text-white/40"
+            className="flex-1 h-10 text-sm bg-transparent outline-none placeholder:text-white/40"
           />
         </div>
       </div>
